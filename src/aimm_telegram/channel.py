@@ -132,6 +132,22 @@ class TelegramNotificationConfig(PushNotificationConfig):
             ),
         }
 
+    @classmethod
+    def configure_tools(
+        cls: Type["TelegramNotificationConfig"], provider: str
+    ) -> List[Dict[str, Any]]:
+        """The tools of aimm's configure chat: find the chat id, send a test message."""
+        from .configure import tools
+
+        return tools(provider)
+
+    @classmethod
+    def playbook(cls: Type["TelegramNotificationConfig"], kind: str) -> str:
+        """What the configure chat's playbook says about setting up Telegram."""
+        from .configure import playbook
+
+        return playbook(kind)
+
     # --- sending ----------------------------------------------------------------------------
 
     def is_group(self: "TelegramNotificationConfig") -> bool:

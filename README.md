@@ -40,6 +40,13 @@ The token belongs in the base config (`~/.ai-marketplace-monitor/config.toml`) o
 environment, never in a tenant's file; each tenant's `[user]` names its own chat. A section
 can set its own `telegram_chat_id` to send somewhere else (a group, say).
 
+## In aimm's configure chat
+
+With [aimm-configure](https://github.com/BoPeng/aimm-configure) installed, the chat can set
+Telegram up for you: `telegram.find_chat_id` lists the chats your bot has seen (send the bot a
+message first), so nobody copies ids from getUpdates, and `telegram.send_test` sends a test
+message once you agree.
+
 ## What you receive
 
 - One message per batch of new, updated or discounted listings: the title in bold, then each
@@ -60,7 +67,7 @@ waits as long as Telegram asks. aimm's shared delivery settings (`max_retries`,
 
 ```bash
 uv venv .venv
-uv pip install -p .venv/bin/python -e ../aimm -e . pytest pytest-asyncio mypy types-requests
+uv pip install -p .venv/bin/python -e ../aimm -e ../aimm-configure -e . pytest pytest-asyncio mypy types-requests
 .venv/bin/python -m pytest
 ```
 
