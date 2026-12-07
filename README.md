@@ -1,6 +1,6 @@
 # aimm-telegram
 
-Telegram notifications for [AI Marketplace Monitor](https://github.com/BoPeng/ai-marketplace-monitor)
+Telegram notifications for [AI Marketplace Monitor](https://github.com/BoPeng/aimm-core)
 (aimm).
 
 aimm searches marketplaces for the items you describe, has an AI rate the listings it finds,
@@ -36,7 +36,7 @@ telegram_chat_id = "123456789"
 notify_with = ["telegram"]       # leave out to be notified through every channel
 ```
 
-The token belongs in the base config (`~/.ai-marketplace-monitor/config.toml`) or the
+The token belongs in the base config (`~/.aimm/config.toml`) or the
 environment, never in a tenant's file; each tenant's `[user]` names its own chat. A section
 can set its own `telegram_chat_id` to send somewhere else (a group, say).
 
@@ -67,7 +67,7 @@ waits as long as Telegram asks. aimm's shared delivery settings (`max_retries`,
 
 ```bash
 uv venv .venv
-uv pip install -p .venv/bin/python -e ../aimm -e ../aimm-configure -e . pytest pytest-asyncio mypy types-requests
+uv pip install -p .venv/bin/python -e ../aimm-core -e ../aimm-configure -e . pytest pytest-asyncio mypy types-requests
 .venv/bin/python -m pytest
 ```
 

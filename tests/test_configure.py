@@ -174,9 +174,9 @@ async def test_the_configure_chat_runs_the_tools(
 
     result = await tools.call("telegram.send_test", {})
     assert result["sent"] is True and posts[0]["json"]["chat_id"] == CHAT
-    # declined: nothing is sent
+    # not confirmed: nothing is sent
     no = configure.ConfigTools(path)
-    assert (await no.call("telegram.send_test", {}))["declined"] is True
+    assert (await no.call("telegram.send_test", {}))["confirm_required"] is True
     assert len(posts) == 1
 
     guide = tools.guide("notification")
