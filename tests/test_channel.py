@@ -8,16 +8,16 @@ from typing import Any, Dict, List
 
 import pytest
 import requests  # type: ignore
-from ai_marketplace_monitor.ai import AIResponse
-from ai_marketplace_monitor.channels import notification_section, supported_channels
-from ai_marketplace_monitor.digest import Digest, DigestListing, ItemDigest
-from ai_marketplace_monitor.notification import (
+from aimm_core.ai import AIResponse
+from aimm_core.channels import notification_section, supported_channels
+from aimm_core.digest import Digest, DigestListing, ItemDigest
+from aimm_core.notification import (
     RECIPIENT,
     NotificationStatus,
     fields_with_role,
 )
-from ai_marketplace_monitor.testing import demo_listing
-from ai_marketplace_monitor.utils import is_sensitive_key
+from aimm_core.testing import demo_listing
+from aimm_core.utils import is_sensitive_key
 
 from aimm_telegram import TelegramError, TelegramNotificationConfig, channel
 from tests.conftest import CHAT, TOKEN, FakeResponse

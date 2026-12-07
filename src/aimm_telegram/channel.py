@@ -19,7 +19,7 @@ from time import monotonic, sleep
 from typing import Any, ClassVar, Dict, List, Mapping, Tuple, Type
 
 import requests  # type: ignore
-from ai_marketplace_monitor.notification import (
+from aimm_core.notification import (
     CHANNEL,
     RECIPIENT,
     PushNotificationConfig,
